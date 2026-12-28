@@ -1,0 +1,64 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Songti SC","STSong",SimSun,serif;color:#fff9e8;background:#101a31;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;padding:.45em .7em}
+button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+main{color:#fff9e8;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#192940,#10192e)}
+#view{position:absolute;inset:0;overflow:auto hidden;scrollbar-width:none;display:flex;align-items:center}
+#scene{position:relative;flex:none;width:100%;max-width:180dvh;margin:auto;aspect-ratio:1.5}
+canvas{width:100%;display:block}
+.spot{position:absolute;z-index:1}
+#fish{inset:11% 10% 23% 45%;border-radius:45%}
+#lamp{left:16%;top:29%;width:13%;height:17%;border-radius:50%}
+#frame{left:17%;top:46%;width:9%;height:13%}
+#paper{left:27%;bottom:0;width:26%;height:14%}
+main:after{content:"";position:absolute;inset:0;background:linear-gradient(#09162fb8,transparent 18%,transparent 71%,#081329ae);pointer-events:none}
+header{position:absolute;top:max(16px,env(safe-area-inset-top));left:3%;right:3%;display:flex;align-items:center;z-index:2;gap:12px;text-shadow:0 1px 5px #06122e}
+header button,#call{display:flex;align-items:center;gap:9px;text-shadow:0 1px 4px #09122a;font-weight:bold;letter-spacing:.12em}
+header button:hover,#call:hover{color:#ffe092}
+.place{margin-right:auto;letter-spacing:.22em;font-size:18px;font-weight:bold}
+.place span{color:#ffdc8a}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #071430)}
+[aria-pressed=true] #mute{display:none}
+#speech,#call{position:absolute;z-index:3;bottom:max(5%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}
+#call{padding:9px 20px;border-radius:50px;background:#101c36bf;border:1px solid #ffe6b77d}
+#speech{width:min(94%,670px);border-radius:18px;text-align:left;background:linear-gradient(100deg,#101b35f7,#172642ed);box-shadow:0 8px 30px #0e152766;border:1px solid #f6d69775;padding:15px 44px 18px 26px;font-size:clamp(17px,1.85vw,22px)}
+#speech b{display:block;font:600 15px/1.7 sans-serif;color:#ffda8a;letter-spacing:.1em}
+#speech i{position:absolute;right:20px;bottom:10px;color:#ffdc96;font:30px serif}
+dialog{width:min(930px,94vw);color:#303f58;border:0;border-radius:9px;background:#fbf1d8;padding:0;box-shadow:0 24px 80px #030a1b96;max-height:92dvh}
+dialog::backdrop{background:#07122fab;backdrop-filter:blur(7px)}
+.pages{display:grid;grid-template-columns:1fr 1.08fr;background:repeating-linear-gradient(0deg,#83593209 0 1px,transparent 1px 5px)}
+article,section{padding:clamp(20px,3.6vw,46px);display:flex;flex-direction:column}
+article{background:linear-gradient(90deg,transparent 87%,#93693e22 98%,#5d371939);border-right:1px solid #d6bb8d}
+section{background:linear-gradient(90deg,#ab85552f,transparent 9%)}
+small{color:#906341;letter-spacing:.12em}
+h1{font-size:clamp(23px,3vw,34px);margin:15px 0 18px}
+#lines p{line-height:1.85;margin:0 0 1em}
+#lines strong{display:block;color:#85512d;font-size:.85em}
+nav,footer,#tools{display:flex;align-items:center;gap:10px;margin-top:auto}
+nav{justify-content:center;font-size:15px}
+nav button{font-size:22px}
+footer{justify-content:flex-end;font-weight:bold}
+dialog button:not([disabled]):hover{background:#a4794222}
+#close{position:absolute;right:8px;top:4px;font:26px sans-serif}
+#pad{background:#fffaf0;box-shadow:0 3px 12px #6f41191c;touch-action:none;margin:14px 0}
+#note{font-size:14px;text-align:center;color:#80502c;margin:4px 0 16px}
+#save,#create{background:#27496a;color:#fff9eb;border-radius:7px}
+#save:hover,#create:hover{background:#325b86}
+[data-color]{background:var(--ink)!important;border-radius:50%;width:25px;height:25px}
+[data-color][aria-pressed=true]{outline:1px solid #39435a;outline-offset:3px}
+#undo{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:1.35){#scene{width:min(150dvh,150vw)}}
+@media(max-aspect-ratio:1/1){#scene{width:min(221vw,143dvh)}header{gap:0;left:5%}#speech,#call{bottom:4%}.place{font-size:16px}}
+@media(max-width:670px){
+ .pages{display:flex;flex-direction:column}
+ article{background:none;border:0;padding-bottom:0}
+ section{padding-top:0}
+ #lines p{margin-bottom:6px;font-size:15px;line-height:1.5}
+ #lines strong{display:inline;margin-right:.6em}
+ h1{margin:4px 0 9px}
+ #pad{margin:4px auto 8px;max-width:41dvh}
+ nav button{padding:2px 20px}
+ #note{margin:2px 0 10px}
+}
