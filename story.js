@@ -63,7 +63,7 @@ $('#frame').onclick=()=>openBook(state.drawings.length?count()-1:0)
 $('#book').onclick=$('#paper').onclick=()=>openBook(count()-1)
 function shine(c,t){
  const phase=(t-lit)/1000
- if(phase<3)glow(350,410,220,.16+.14*Math.sin(phase*9))
+ if(!reduced.matches&&phase<3)glow(350,410,220,.16+.14*Math.sin(phase*9))
  if(state.drawings.length){
   c.save();c.transform(86/800,-5/800,15/640,78/640,292,501)
   c.drawImage(mini,0,0);c.restore()
@@ -122,21 +122,24 @@ function sketch(n){
   stroke('M390 272 L489 232 M380 334 L501 290 M373 390 L509 350','#ca6350',22)
  }
 }
-const count=()=>state.chapter+1+state.drawings.length
+const firstDrawing=()=>state.chapter+1+(state.voyage?1:0)
+const count=()=>firstDrawing()+state.drawings.length
+const isCard=()=>state.voyage&&page===state.chapter+1
 function openBook(i){
  if(!album.open)album.showModal()
  page=i;paintPage()
 }
 function paintPage(){
- const custom=page>state.chapter?state.drawings[page-state.chapter-1]:null
- const entry=stories[page]
+ const custom=state.drawings[page-firstDrawing()]
+ const entry=isCard()?['第三位乘客','我第一次看见海，想寄一张明信片。','寄给谁呀？','给第三位乘客。那双替我闪了三下的手。','纸船夜航  ·  '+state.voyage]:stories[page]
  $('#folio').textContent=drawing?'画给阁楼里的朋友':custom?custom.date:'蓝屿   /   雨夜手记'
  $('h1').textContent=drawing?'留一张画吧':custom?'床头的画':entry[0]
  const lines=drawing?['这里还有一张空白的。','我把灯调亮一点，你来画吧。']:custom?['这张要放在一睁眼就能看见的地方。','我给它留了床头那个相框。']:entry.slice(1,4)
  $('#lines').replaceChildren()
  lines.forEach((v,i)=>{
   const p=document.createElement('p'),b=document.createElement('strong')
-  b.textContent=i%2?'小灯':'大肥鱼';p.append(b,v);$('#lines').append(p)
+  const lampFirst=isCard()&&!drawing
+  b.textContent=(i+Number(lampFirst))%2?'小灯':'大肥鱼';p.append(b,v);$('#lines').append(p)
  })
  $('#num').textContent=(page+1)+' / '+count()
  $('#prev').disabled=!page;$('#next').disabled=page===count()-1
@@ -146,6 +149,7 @@ function paintPage(){
  $('#note').textContent=!persistent?'浏览器未能保存，请下载图片留念。':drawing?'用手指或鼠标画在纸上。':custom?(page===count()-1?'这一张在床头。':'夹在画册里。'):entry[4]
  if(drawing)trace(pen,strokes)
  else if(custom)trace(pen,custom.paths)
+ else if(isCard())drawCard()
  else sketch(page)
 }
 $('#prev').onclick=()=>{page--;paintPage()}
@@ -155,7 +159,9 @@ $('#close').onclick=()=>album.close()
 album.onclose=()=>{drawing=false;drag=null}
 $('#cancel').onclick=()=>{drawing=false;strokes=[];paintPage()}
 $('#download').onclick=()=>{
- const a=document.createElement('a');a.href=pad.toDataURL();a.download='蓝屿-'+(page+1)+'.png';a.click()
+ const a=document.createElement('a')
+ a.href=(isCard()?postcard():pad).toDataURL()
+ a.download='蓝屿-'+(isCard()?'第三位乘客':page+1)+'.png';a.click()
 }
 for(const b of document.querySelectorAll('[data-color]')){
  b.style.setProperty('--ink',b.dataset.color)
@@ -191,10 +197,10 @@ function waitForRoom(delay=60000){
  clearTimeout(idleTimer)
  if(reduced.matches||document.hidden)return
  idleTimer=setTimeout(()=>{
-  if(album.open||line>=0||!talk.hidden||document.hidden)return
+  if(album.open||$('#voyage').open||line>=0||!talk.hidden||document.hidden)return
   advance()
   function listen(){
-   if(album.open||line<0||document.hidden)return
+   if(album.open||$('#voyage').open||line<0||document.hidden)return
    if(line<2){advance();idleTimer=setTimeout(listen,5600)}
    else{
     done=true;state.read=true;state.chapter=Math.max(state.chapter,story);store()

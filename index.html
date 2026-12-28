@@ -9,10 +9,12 @@
   <button id="fish" class="spot" aria-label="叫大肥鱼回头"></button>
   <button id="lamp" class="spot" aria-label="和小灯说话"></button>
   <button id="frame" class="spot" aria-label="看床头相框"></button>
+  <button id="boat" class="spot" aria-label="坐纸船夜航"></button>
   <button id="paper" class="spot" aria-label="翻开地上的画本"></button>
  </div></div>
  <header>
   <div class="place">蓝屿 <span>·</span> 阁楼</div>
+  <button id="sail"><svg viewBox="0 0 24 24"><path d="m1 9 11 5 11-5-5 10H6L1 9Zm5 2 6-8 6 8m-6-8v11m-6 5 6-5 6 5"/></svg>夜航</button>
   <button id="sound" aria-pressed="false" aria-label="雨声">
    <svg viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/><path id="mute" d="M2 2l20 20"/></svg>
   </button>
@@ -37,4 +39,20 @@
   </section>
  </div>
 </dialog>
-<script src="story.js"></script><script src="room.js"></script></html>
+<dialog id="voyage" aria-label="纸船夜航">
+ <div id="ocean">
+  <canvas id="water" aria-label="星鲸游过夜空，纸船上的大肥鱼和小灯望着海岛灯塔"></canvas>
+  <button id="deck" class="spot" aria-label="点亮船上的小灯"></button>
+ </div>
+ <header>
+  <div class="place">蓝屿 <span>·</span> 夜航</div>
+  <button id="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M6 9v11h12V9m-8 11v-6h4v6"/></svg>回阁楼</button>
+ </header>
+ <div id="signal">
+  <p aria-live="polite" id="message"></p>
+  <button id="send" autofocus>轻点小灯 <span aria-hidden="true"><i></i><i></i><i></i></span></button>
+  <button id="receive" hidden>收下明信片</button>
+ </div>
+</dialog>
+<script src="art/postcard.js"></script>
+<script src="story.js"></script><script src="room.js"></script><script src="voyage.js"></script></html>

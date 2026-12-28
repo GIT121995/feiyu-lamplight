@@ -63,7 +63,7 @@ function render(time,k){
 Promise.all([room.decode(),sheet.decode()]).then(()=>{
  for(let i=0;i<6;i++)poses.push(prep(i))
  function animate(t){
- if(!document.hidden&&t-last>=1000/32){render(t,pose(t));last=t}
+ if(!document.hidden&&!$('#voyage').open&&t-last>=1000/32){render(reduced.matches?0:t,pose(t));last=t}
  requestAnimationFrame(animate)
  }
  let last=-1000;animate(performance.now())
